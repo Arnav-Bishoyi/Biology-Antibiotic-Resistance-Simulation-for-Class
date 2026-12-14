@@ -5,9 +5,37 @@ It uses paper counters to explore how a trait can become more common
 without any new individuals gaining it. Imagine that a mark represents
 antibiotic resistance already present in part of a population.
 
-## Run the exercise
+## Run the browser version
 
-You need Python 3.7 or later. The script uses only the Python standard library.
+Open `web/index.html` directly in a browser to run the exercise offline.
+Keep the files in the `web` folder together.
+
+To use localhost, start the local server from the project folder with
+Python 3.7 or later.
+
+```sh
+python3 server.py
+```
+
+Open [http://localhost:8000](http://localhost:8000) and keep the terminal
+open. Press **Play** to watch the counters disappear from group B, then
+separate into pairs in both groups. **Pause** freezes the animation. The
+step buttons let you review one stage at a time. During copying, arrows
+show the counts before and after the change.
+
+Turn on **Quiz mode** to make predictions before each change. Use **Reset**
+to return to the initial population. The animation follows your device's
+reduced motion setting.
+
+Press **Ctrl+C** in the terminal to stop the server. It listens only on this
+computer. On Windows, you can use `py` in place of `python3`.
+
+The local server uses the Python calculations directly. If you change the
+exercise in Python, run `python3 server.py --export` to refresh the copy
+of the results in `web/groups.js` for offline use.
+
+## Run the terminal version
+
 From the folder containing `selection_practice.py`, run the quiz to predict
 each result before you see it.
 
@@ -18,7 +46,7 @@ python3 selection_practice.py --quiz
 Write down your predicted total and percentage of marked counters, then press
 **Enter** to reveal the result. The quiz doesn't record or grade answers.
 To see all the results at once, run `python3 selection_practice.py` without
-`--quiz`. On Windows, you can use `py` in place of `python3`.
+`--quiz`.
 
 ## Follow along with paper counters
 

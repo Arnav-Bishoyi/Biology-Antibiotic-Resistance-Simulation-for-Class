@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antibiotic resistance · BioLab</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="groups.js"></script>
+  <script defer src="dish.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-1.6 1.6-.7l13 7.8q1.3.9 0 1.8l-13 7.8Q6 21.6 6 20Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="step" viewBox="0 0 24 24"><path d="M18.5 4v16M5 5l10 7-10 7z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img src="logo.svg" width="38" height="38" alt="">BioLab</div>
+      <div class="tools">
+        <button id="help" aria-label="How it works" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>How it works</span>
+        </button>
+        <label class="switch">Quiz mode <input type="checkbox" role="switch" id="quiz"></label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Antibiotic resistance</h1>
+        <p>Follow the striped counters through removal and copying.</p>
+      </div>
+      <div class="legend">
+        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#plain"/></svg>Plain</span>
+        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#marked"/></svg>Marked (resistant)</span>
+      </div>
+    </div>
+    <p id="status" role="status">Loading the exercise…</p>
+    <div class="groups" id="groups"></div>
+    <template id="group">
+      <section class="group">
+        <div class="heading">
+          <span class="letter"></span><h2></h2><span class="total"></span>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <svg class="dish" viewBox="0 0 360 360">
+            <use href="#glass"/>
+            <g class="counters"></g>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="bar"><div></div></div>
+          <div class="counts">
+            <span class="plain"></span><span class="marked"></span>
+            <span class="share"><strong></strong> marked</span>
+          </div>
+        </div>
+      </section>
+    </template>
+    <section class="controller" hidden aria-label="Simulation controls">
+      <div class="stage">
+        <ol class="timeline" aria-label="Stages">
+          <li><span>1</span>Start</li>
+          <li><span>2</span>Removal</li>
+          <li><span>3</span>Copying</li>
+        </ol>
+        <p id="description" role="status"></p>
+      </div>
+      <div class="buttons">
+        <button id="restart"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+        <button id="back" class="square" title="Previous stage" aria-label="Previous stage"><svg class="icon" aria-hidden="true"><use href="#step"/></svg></button>
+        <button id="run" class="primary"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+        <button id="next" class="square" title="Next stage" aria-label="Next stage"><svg class="icon" aria-hidden="true"><use href="#step"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="guide-title">How it works</h2>
+      <p>Each illustrated bacterium stands for a paper counter. The red ones with a white stripe represent resistance already present in the population.</p>
+      <ol>
+        <li>Start both groups with 18 plain and 2 marked counters.</li>
+        <li>Keep every counter in A. Remove 16 plain counters from B.</li>
+        <li>Replace each remaining counter with two of its own type.</li>
+      </ol>
+      <p>Choose <b>Play</b> to watch all three stages. Pause at any point or use the step buttons to watch one change at a time. Turn on <b>Quiz mode</b> to predict each change.</p>
+      <p class="note">The counts and removal rule are fictional. The exercise illustrates how the share of a trait can change.</p>
+      <button class="primary">Got it</button>
+    </form>
+  </dialog>
+  <dialog id="prediction" aria-labelledby="question">
+    <form method="dialog">
+      <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="progress">Quiz mode</div>
+    <h2 id="question"></h2>
+    <div id="choices"></div>
+    <p role="status" id="feedback"></p>
+    <button class="primary" id="reveal">Show result</button>
+  </dialog>
+</body>
+</html>
