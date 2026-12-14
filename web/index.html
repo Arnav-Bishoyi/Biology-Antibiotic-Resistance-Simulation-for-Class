@@ -34,11 +34,11 @@
     <div class="intro">
       <div>
         <h1>Antibiotic resistance</h1>
-        <p>Follow the striped counters through removal and copying.</p>
+        <p>Compare the share of resistant bacteria with and without antibiotics.</p>
       </div>
       <div class="legend">
-        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#plain"/></svg>Plain</span>
-        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#marked"/></svg>Marked (resistant)</span>
+        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#plain"/></svg>Susceptible</span>
+        <span><svg class="sample" viewBox="-23 -15 46 30" aria-hidden="true"><use href="#marked"/></svg>Resistant</span>
       </div>
     </div>
     <p id="status" role="status">Loading the exercise…</p>
@@ -58,7 +58,7 @@
           <div class="bar"><div></div></div>
           <div class="counts">
             <span class="plain"></span><span class="marked"></span>
-            <span class="share"><strong></strong> marked</span>
+            <span class="share"><strong></strong> resistant</span>
           </div>
         </div>
       </section>
@@ -67,8 +67,8 @@
       <div class="stage">
         <ol class="timeline" aria-label="Stages">
           <li><span>1</span>Start</li>
-          <li><span>2</span>Removal</li>
-          <li><span>3</span>Copying</li>
+          <li><span>2</span>Antibiotic exposure</li>
+          <li><span>3</span>Reproduction</li>
         </ol>
         <p id="description" role="status"></p>
       </div>
@@ -84,14 +84,14 @@
     <form method="dialog">
       <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
       <h2 id="guide-title">How it works</h2>
-      <p>Each illustrated bacterium stands for a paper counter. The red ones with a white stripe represent resistance already present in the population.</p>
+      <p>Blue bacteria are susceptible to the antibiotic. Red bacteria with a white stripe are already resistant when the simulation begins.</p>
       <ol>
-        <li>Start both groups with 18 plain and 2 marked counters.</li>
-        <li>Keep every counter in A. Remove 16 plain counters from B.</li>
-        <li>Replace each remaining counter with two of its own type.</li>
+        <li>Both groups start with 18 susceptible and 2 resistant bacteria.</li>
+        <li>Only group B experiences antibiotic exposure. In this model, 16 susceptible bacteria disappear from B.</li>
+        <li>During reproduction, each surviving bacterium divides into two of the same type.</li>
       </ol>
       <p>Choose <b>Play</b> to watch all three stages. Pause at any point or use the step buttons to watch one change at a time. Turn on <b>Quiz mode</b> to predict each change.</p>
-      <p class="note">The counts and removal rule are fictional. The exercise illustrates how the share of a trait can change.</p>
+      <p class="note">This classroom model uses fictional counts to illustrate how resistance can become more common in a population.</p>
       <button class="primary">Got it</button>
     </form>
   </dialog>

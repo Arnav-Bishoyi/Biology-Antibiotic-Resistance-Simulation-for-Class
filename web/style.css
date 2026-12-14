@@ -127,7 +127,7 @@ h2 { font-size: 21px; font-weight: 670; letter-spacing: -.035em; line-height: 1.
 .dish { position: relative; width: min(100%, clamp(280px, 40vh, 380px)); }
 .bar { height: 8px; border-radius: 8px; background: var(--red); overflow: hidden; }
 .bar div { background: var(--blue); border-right: 2px solid white; height: 100%; }
-.counts, .total { font-variant-numeric: tabular-nums; }
+.counts, .total { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .counts { margin-top: 13px; font-size: 15px; gap: 21px; font-weight: 540; }
 .copying .counts { gap: 9px; }
 .plain::before, .marked::before {
@@ -213,17 +213,26 @@ dialog .primary { margin-top: 10px; width: 100%; }
   .scene { padding: 0 0 5px; }
   .controller { margin: 16px 0; padding: 16px 24px; }
 }
-@media (max-width: 900px) {
-  .copying .counts { font-size: 13px; }
+@media (max-width: 1100px) {
   .timeline li { font-size: 14px; gap: 6px; }
   .timeline li + li::before { width: 20px; margin: 0 2px 0 8px; }
   .timeline span { width: 23px; height: 23px; font-size: 13px; }
+  .counts, .copying .counts { flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+  .share { width: 100%; text-align: center; }
+}
+@media (max-width: 960px) {
+  .controller { flex-direction: column; align-items: stretch; gap: 15px; }
+  .buttons { justify-content: center; }
+  .stage { text-align: center; }
+  .timeline { justify-content: center; }
+}
+@media (max-width: 900px) {
   .intro { flex-direction: column; align-items: start; margin: 24px 0 20px; gap: 12px; }
   .groups { gap: 14px; }
   .group { padding: 16px; }
   h2 { font-size: 18px; }
   .heading { gap: 8px; }
-  .counts { font-size: 14px; gap: 12px; }
+  .counts, .copying .counts { font-size: 14px; gap: 6px 12px; }
   .share strong { font-size: 16px; }
   .controller { padding: 20px; }
   .buttons { gap: 7px; }
@@ -255,10 +264,9 @@ dialog .primary { margin-top: 10px; width: 100%; }
   .scene { padding: 6px 0; margin: 0 -5px; }
   .counts { font-size: 12px; gap: 6px 8px; justify-content: center; flex-wrap: wrap; margin-top: 9px; }
   .plain::before, .marked::before { width: 7px; height: 7px; margin-right: 4px; }
-  .share { width: 100%; text-align: center; font-size: 13px; }
-  .controller { flex-direction: column; align-items: stretch; padding: 18px; margin-top: 12px; gap: 15px; border-radius: 15px; }
+  .share { font-size: 13px; }
+  .controller { padding: 18px; margin-top: 12px; border-radius: 15px; }
   .stage p { font-size: 14px; }
-  .buttons { justify-content: center; }
   .buttons button { height: 42px; }
   #restart { margin-right: auto; font-size: 14px; gap: 5px; }
   .square { width: 40px; }
@@ -271,8 +279,23 @@ dialog .primary { margin-top: 10px; width: 100%; }
   .controller { padding: 12px; }
   .heading h2 { font-size: 13px; }
 }
-@media (max-width: 475px) {
+@media (max-width: 585px) {
   .counts, .copying .counts { flex-direction: column; gap: 3px; font-size: 12px; }
+  .timeline li, .timeline li + li {
+    flex: 1;
+    flex-direction: column;
+    position: relative;
+    gap: 7px;
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.2;
+  }
+  .timeline li + li::before {
+    position: absolute;
+    top: 10px;
+    right: calc(50% + 20px);
+    width: calc(100% - 40px);
+    margin: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

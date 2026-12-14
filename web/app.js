@@ -1,37 +1,42 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
+const groupLabels = {
+  'Equal treatment': 'Without antibiotics',
+  'Uneven removal': 'With antibiotics',
+};
 const captions = [
-  'Both groups start with 18 plain and 2 marked counters.',
-  'In B, the same 2 marked counters now make up half the group.',
-  'Both groups have 4 marked counters. That’s 10% of A and 50% of B.',
+  'Both groups start with 18 susceptible and 2 resistant bacteria.',
+  'In B, the same 2 resistant bacteria now make up half the group.',
+  'Both groups have 4 resistant bacteria, 10% of A and 50% of B.',
 ];
 const actions = [
   '',
-  'Watch 16 plain counters disappear from B. A stays the same.',
-  'Each remaining counter becomes two of the same type.',
+  'Watch 16 susceptible bacteria disappear from B. A stays the same.',
+  'Each surviving bacterium divides into two of the same type.',
 ];
 const questions = [
   {
-    prompt: 'Group B loses 16 plain counters. What share of the remaining group is marked?',
+    prompt: 'Group B loses 16 susceptible bacteria. What percentage of the survivors are resistant?',
     options: ['10%', '25%', '50%'],
     answer: '50%',
-    explanation: 'Two marked counters remain out of four total. That makes half the group.',
+    explanation: 'Two of the four surviving bacteria are resistant.',
   },
   {
-    prompt: 'Every counter doubles. How many marked counters will each group have?',
+    prompt: 'Each bacterium divides once. How many resistant bacteria will each group have?',
     options: ['2 in A and 4 in B', '4 in both groups', '4 in A and 8 in B'],
     answer: '4 in both groups',
-    explanation: 'Both groups had two marked counters. Each becomes two of the same type.',
+    explanation: 'Each group had two resistant bacteria. After reproduction, each group has four.',
   },
 ];
 
 function createGroup(group, index) {
   const card = $('#group').content.firstElementChild.cloneNode(true);
   const letter = String.fromCharCode(65 + index);
-  card.setAttribute('aria-label', `Group ${letter}, ${group.name}`);
+  const groupLabel = groupLabels[group.name] ?? group.name;
+  card.setAttribute('aria-label', `Group ${letter}, ${groupLabel}`);
   card.querySelector('.letter').textContent = letter;
-  card.querySelector('h2').textContent = group.name;
+  card.querySelector('h2').textContent = groupLabel;
   const draw = drawDish(card.querySelector('.counters'), group, index ? 128 : 0);
   $('#groups').append(card);
   let previousLabel;
@@ -49,8 +54,10 @@ function createGroup(group, index) {
     const percent = removing ? Math.round(100 * result.marked / total) : result.percent;
     card.classList.toggle('copying', copying);
     card.querySelector('.total').textContent = label;
-    card.querySelector('.plain').textContent = copying ? `${result.plain}→${next.plain} plain` : `${total - result.marked} plain`;
-    card.querySelector('.marked').textContent = copying ? `${result.marked}→${next.marked} marked` : `${result.marked} marked`;
+    const susceptible = copying ? `${result.plain}→${next.plain}` : total - result.marked;
+    const resistant = copying ? `${result.marked}→${next.marked}` : result.marked;
+    card.querySelector('.plain').textContent = `${susceptible} susceptible`;
+    card.querySelector('.marked').textContent = `${resistant} resistant`;
     card.querySelector('.share strong').textContent = `${percent}%`;
     card.querySelector('.bar div').style.width = `${100 - percent}%`;
   };
