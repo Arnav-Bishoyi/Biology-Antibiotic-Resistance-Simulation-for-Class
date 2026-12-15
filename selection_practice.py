@@ -82,7 +82,6 @@ def self_test():
 
 def main():
     parser = argparse.ArgumentParser(description="Private paper-counter exercise.")
-    parser.add_argument("--quiz", action="store_true", help="pause before each result")
     parser.add_argument("--test", action="store_true", help="run arithmetic checks")
     args = parser.parse_args()
     if args.test:
@@ -98,11 +97,7 @@ def main():
     for name, states in compare(start).items():
         print("\n" + name)
         for stage, state in zip(("Initial", "Retained", "Next generation"), states):
-            if args.quiz and stage != "Initial":
-                input(f"Predict the {stage.lower()} total and marked percentage. Press Enter. ")
             print(f"  {stage:<16} {display(state)}")
-    print("\nSelf-check: At which step did the share change without a new mark?")
-    print("What would happen with zero marked counters at the start?")
 
 
 if __name__ == "__main__":

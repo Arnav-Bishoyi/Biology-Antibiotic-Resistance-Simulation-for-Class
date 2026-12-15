@@ -20,12 +20,11 @@ python3 server.py
 Open [http://localhost:8000](http://localhost:8000) and keep the terminal
 open. Press **Play** to watch the counters disappear from group B, then
 separate into pairs in both groups. **Pause** freezes the animation. The
-step buttons let you review one stage at a time. During copying, arrows
+step buttons let you review one stage at a time. During reproduction, arrows
 show the counts before and after the change.
 
-Turn on **Quiz mode** to make predictions before each change. Use **Reset**
-to return to the initial population. The animation follows your device's
-reduced motion setting.
+Use **Reset** to return to the initial population. The animation follows
+your device's reduced motion setting.
 
 Press **Ctrl+C** in the terminal to stop the server. It listens only on this
 computer. On Windows, you can use `py` in place of `python3`.
@@ -36,17 +35,11 @@ of the results in `web/groups.js` for offline use.
 
 ## Run the terminal version
 
-From the folder containing `selection_practice.py`, run the quiz to predict
-each result before you see it.
+From the project folder, run the following command to see all three stages.
 
 ```sh
-python3 selection_practice.py --quiz
+python3 selection_practice.py
 ```
-
-Write down your predicted total and percentage of marked counters, then press
-**Enter** to reveal the result. The quiz doesn't record or grade answers.
-To see all the results at once, run `python3 selection_practice.py` without
-`--quiz`.
 
 ## Follow along with paper counters
 
@@ -58,11 +51,7 @@ Start each group with **18 plain counters and 2 marked counters**.
    two of the same type.
 
 At each stage, divide the number of marked counters by the total and multiply
-by 100. When does the percentage change? What would happen if you started
-with zero marked counters?
-
-<details>
-<summary>Check your predictions</summary>
+by 100.
 
 Each cell shows the number of marked counters out of the total.
 
@@ -78,8 +67,6 @@ counters but very different percentages.
 
 If you start with zero marked counters, none appear. If no counters remain,
 the percentage is undefined.
-
-</details>
 
 ## Check the arithmetic
 

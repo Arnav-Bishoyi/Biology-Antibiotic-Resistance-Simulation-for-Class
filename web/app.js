@@ -15,20 +15,6 @@ const actions = [
   'Watch 16 susceptible bacteria disappear from B. A stays the same.',
   'Each surviving bacterium divides into two of the same type.',
 ];
-const questions = [
-  {
-    prompt: 'Group B loses 16 susceptible bacteria. What percentage of the survivors are resistant?',
-    options: ['10%', '25%', '50%'],
-    answer: '50%',
-    explanation: 'Two of the four surviving bacteria are resistant.',
-  },
-  {
-    prompt: 'Each bacterium divides once. How many resistant bacteria will each group have?',
-    options: ['2 in A and 4 in B', '4 in both groups', '4 in A and 8 in B'],
-    answer: '4 in both groups',
-    explanation: 'Each group had two resistant bacteria. After reproduction, each group has four.',
-  },
-];
 
 function createGroup(group, index) {
   const card = $('#group').content.firstElementChild.cloneNode(true);
@@ -137,8 +123,11 @@ function tick(now) {
   frame = requestAnimationFrame(tick);
 }
 
-function start(autoplay) {
-  continuous = autoplay && !$('#quiz').checked;
+function advance(autoplay) {
+  pause();
+  if (position === last) jump(0);
+  if (!autoplay && !Number.isInteger(position)) return jump(Math.ceil(position));
+  if (Number.isInteger(position)) continuous = autoplay;
   if (!continuous) hold = 0;
   else if (position === 0 && hold <= 0) hold = 800;
   running = true;
@@ -147,50 +136,9 @@ function start(autoplay) {
   frame = requestAnimationFrame(tick);
 }
 
-function ask() {
-  const question = questions[position];
-  $('#question').textContent = question.prompt;
-  $('#feedback').textContent = '';
-  $('#choices').replaceChildren();
-  $('#reveal').textContent = 'Show result';
-  for (const option of question.options) {
-    const button = document.createElement('button');
-    button.textContent = option;
-    button.onclick = () => {
-      for (const choice of $('#choices').children) {
-        choice.disabled = true;
-        if (choice.textContent === question.answer) choice.classList.add('correct');
-      }
-      const correct = option === question.answer;
-      if (!correct) button.classList.add('incorrect');
-      $('#feedback').textContent = (correct ? 'Correct! ' : 'The answer is ' + question.answer + '. ') + question.explanation;
-      $('#reveal').textContent = 'Continue';
-      $('#reveal').focus();
-    };
-    $('#choices').append(button);
-  }
-  $('#prediction').showModal();
-}
-
-function advance(autoplay) {
-  pause();
-  if (position === last) jump(0);
-  if (!autoplay && !Number.isInteger(position)) return jump(Math.ceil(position));
-  if ($('#quiz').checked && Number.isInteger(position)) return ask();
-  start(Number.isInteger(position) ? autoplay : continuous);
-}
-
 $('#help').onclick = () => {
   pause();
   $('#guide').showModal();
-};
-$('#quiz').onchange = () => {
-  pause();
-  if ($('#quiz').checked && position === last) jump(0);
-};
-$('#reveal').onclick = () => {
-  $('#prediction').close();
-  start(false);
 };
 $('#restart').onclick = () => { seconds = 0; jump(0); };
 $('#run').onclick = () => running ? pause() : advance(true);
